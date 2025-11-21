@@ -1,0 +1,124 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              🔧 MANTER APP ACORDADO 24/7 NO RENDER (GRÁTIS) 🔧              ║
+║                                                                              ║
+║                   Solução: Monitorar com Uptime Robot                       ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+O PROBLEMA:
+═══════════════════════════════════════════════════════════════════════════════
+
+Render diz: "Instância gratuita vai desligar com inatividade (50s+ de delay)"
+
+Tradução: 
+  • Se ninguém usar por 15 minutos → app "dorme"
+  • Próximo acesso → espera 50 segundos pra acordar
+  • Depois disso → funciona normal
+
+
+A SOLUÇÃO:
+═══════════════════════════════════════════════════════════════════════════════
+
+Use Uptime Robot (GRÁTIS) para monitorar seu app a cada 5 minutos.
+
+Como funciona:
+  • Uptime Robot faz uma requisição pro seu app a cada 5 min
+  • App nunca dorme (sempre acordado)
+  • Resultado: sem delay de 50s
+
+
+PASSO 1: CRIAR CONTA UPTIME ROBOT (2 min)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Acesse: https://uptimerobot.com
+
+2. Clique: "Sign Up"
+
+3. Preencha email e senha
+
+4. Clique: "Create Account"
+
+✅ Pronto! Você está na dashboard
+
+
+PASSO 2: CRIAR MONITOR (3 min)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. No Dashboard, clique: "+ Create Monitor" ou "Add New Monitor"
+
+2. Preencha:
+   
+   ┌────────────────────────────────────────────────────────┐
+   │ Monitor Type:     HTTP(s)                              │
+   │ Friendly Name:    Vazou Aqui Bot                       │
+   │ URL:              https://vazou-aqui.onrender.com      │
+   │ Monitoring:       Every 5 minutes                      │
+   │ Notifications:    (deixe padrão)                       │
+   └────────────────────────────────────────────────────────┘
+
+   ⚠️ SUBSTITUA "vazou-aqui" pelo nome do seu app no Render
+
+3. Clique: "Create Monitor"
+
+✅ Pronto! Monitor ativo
+
+
+RESULTADO:
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ A cada 5 minutos, Uptime Robot faz uma requisição
+✓ App nunca dorme
+✓ Usuários sempre veem resposta rápida
+✓ Grátis!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+INFORMAÇÕES IMPORTANTES:
+═══════════════════════════════════════════════════════════════════════════════
+
+Q: E se o app der erro?
+A: Uptime Robot notifica por email
+
+Q: Limites Uptime Robot Free?
+A: 50 monitores (você só precisa de 1)
+
+Q: Posso pausar o monitor?
+A: Sim, clicando em "Pause" na dashboard
+
+Q: Quanto "custa" em requisições?
+A: 288/mês (5 min × 24h × 30 dias) = praticamente nada
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+ALTERNATIVA (Se quiser pago):
+═══════════════════════════════════════════════════════════════════════════════
+
+Render oferece plano pago ($7/mês) que:
+  ✓ Nunca dorme
+  ✓ Sem delay
+  ✓ Mais RAM e CPU
+
+Mas Uptime Robot é grátis e resolve o problema!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+RESUMO:
+═══════════════════════════════════════════════════════════════════════════════
+
+Problema: App dorme, delay de 50s
+Solução: Uptime Robot (grátis)
+Tempo: 5 minutos para configurar
+Custo: ZERO
+Resultado: App 24/7 acordado!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                        Pronto! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
