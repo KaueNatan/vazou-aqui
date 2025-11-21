@@ -1,0 +1,970 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazou Aqui - Conteúdo Exclusivo</title>
+    
+    <link rel="icon" href="https://i.ibb.co/Rk1fzhHR/baixados-2.png">
+    <meta name="robots" content="noindex, nofollow, nosnippet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" async />
+
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    fbq('init', '1267090394788399');
+    fbq('init', '4110977422458374');
+    fbq('track', 'PageView');
+
+    if (!localStorage.getItem('purchaseEventFired')) {
+      fbq('track', 'Purchase', {
+        value: 5.90,
+        currency: 'BRL'
+      });
+      localStorage.setItem('purchaseEventFired', 'true');
+      console.log('Pixel: Evento de Purchase (R$ 5,90) disparado e registrado.');
+    } else {
+      console.log('Pixel: Evento de Purchase já registrado anteriormente.');
+    }
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1267090394788399&ev=PageView&noscript=1" />
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4110977422458374&ev=PageView&noscript=1" />
+    </noscript>
+    <style>
+        :root {
+            --bg-color: #0A0A0A;
+            --card-bg-color: #111111;
+            --text-color: #E5E7EB;
+            --highlight-color: #FFFFFF;
+            --accent-color: #4ADE80; /* Verde Vibrante */
+            --subtle-text-color: #9CA3AF;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card-effect {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform, box-shadow;
+            border: 1px solid transparent;
+        }
+        .card-effect:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px -5px rgba(74, 222, 128, 0.1), 0 8px 10px -6px rgba(74, 222, 128, 0.1);
+        }
+        .card-effect:active {
+            transform: scale(0.98) translateY(-2px);
+        }
+        .action-button {
+            transition: all 0.3s ease;
+        }
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.3);
+        }
+        .action-button:active {
+            transform: scale(0.95);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .zoom-in-fade {
+            animation: zoomInFade 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0;
+        }
+        @keyframes zoomInFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, var(--accent-color), #2DD4BF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Modal de Vídeo */
+        .video-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        .video-modal.active {
+            display: flex;
+        }
+        .video-modal-content {
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            position: relative;
+        }
+        .video-modal video {
+            width: 100%;
+            height: auto;
+            max-height: 90vh;
+            background: #000;
+        }
+        .video-modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .video-modal-close:hover {
+            background: white;
+            transform: rotate(90deg);
+        }
+        
+        /* Área de Resultados */
+        #results-section {
+            display: none;
+            margin-top: 3rem;
+        }
+        #results-section.active {
+            display: block;
+        }
+        .video-thumb {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .video-thumb:hover {
+            transform: translateY(-4px);
+        }
+        .video-thumb img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .video-thumb:hover .play-overlay {
+            opacity: 1;
+        }
+        .play-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .video-thumb:hover .play-icon {
+            transform: scale(1.1);
+        }
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #374151;
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky top-0 z-20 bg-black/50 backdrop-blur-lg border-b border-gray-800/50">
+        <nav class="container mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <img src="https://i.ibb.co/Rk1fzhHR/baixados-2.png" alt="Logo Vazou Aqui" class="h-8 w-8 object-contain">
+                <h1 class="text-2xl font-extrabold text-white tracking-tight">Vazou Aqui</h1>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 py-12">
+        <div class="bg-red-600/10 border border-red-600 text-red-100 text-center p-4 rounded-lg mb-8 shadow-lg fade-in">
+            <p class="text-sm font-semibold">
+                <i class="fas fa-exclamation-triangle mr-2"></i><strong>ATENÇÃO:</strong> Esta plataforma <strong>NÃO</strong> apoia ou contém pornografia infantil. Isso é crime.
+            </p>
+        </div>
+
+        <div class="bg-gray-900/50 border border-gray-800 text-white text-center p-4 rounded-lg mb-12 shadow-lg fade-in" style="animation-delay: 0.2s;">
+            <p class="text-base">
+                <i class="fas fa-crown text-yellow-400 mr-2"></i>Bem-vindo de volta, assinante premium!
+            </p>
+        </div>
+        
+        <div id="premium-cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+        </div>
+
+        <h2 class="text-3xl font-bold mb-6 text-highlight-color fade-in" style="animation-delay: 0.4s;">Galeria Completa</h2>
+
+        <div id="cards-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 sm:gap-6">
+        </div>
+        
+        <!-- Seção de Resultados -->
+        <div id="results-section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 id="results-title" class="text-3xl font-bold text-white"></h2>
+                <button onclick="closeResults()" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors">
+                    <i class="fas fa-times mr-2"></i>Fechar
+                </button>
+            </div>
+            
+            <div id="loading-state" class="text-center py-12 hidden">
+                <div class="loading-spinner mx-auto mb-4"></div>
+                <p class="text-gray-400">Carregando vídeos...</p>
+            </div>
+            
+            <div id="videos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 sm:gap-6">
+            </div>
+            
+            <!-- Botão Carregar Mais -->
+            <div id="load-more-container" class="text-center mt-8 hidden">
+                <button onclick="loadMoreVideos()" class="action-button px-8 py-4 bg-gradient-to-r from-green-500 to-teal-500 text-white font-bold rounded-lg shadow-lg">
+                    <i class="fas fa-plus-circle mr-2"></i>Carregar Mais Vídeos
+                </button>
+                <p class="text-gray-400 text-sm mt-2">Ou role para baixo para carregar automaticamente</p>
+            </div>
+            
+            <div id="empty-state" class="text-center py-12 hidden">
+                <i class="fas fa-video-slash text-6xl text-gray-600 mb-4"></i>
+                <p class="text-gray-400 text-lg">Nenhum vídeo encontrado</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal de Vídeo -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <button class="video-modal-close" onclick="closeVideoModal()">
+                <i class="fas fa-times text-gray-900 text-xl"></i>
+            </button>
+            <video id="modalVideo" controls preload="metadata" playsinline>
+                Seu navegador não suporta reprodução de vídeo.
+            </video>
+            <div id="video-loading" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                <div class="loading-spinner"></div>
+                <p class="text-white mt-2">Carregando vídeo...</p>
+            </div>
+            <!-- Playlist para múltiplos vídeos -->
+            <div id="video-playlist" style="display: none; padding: 12px; background: rgba(0,0,0,0.8); border-top: 1px solid #333; max-height: 120px; overflow-y: auto;">
+                <p class="text-white text-xs mb-2">Mais vídeos do álbum:</p>
+                <div id="playlist-items" class="flex gap-2 flex-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-neutral-900/50 text-subtle-text-color text-sm text-center py-8 mt-12 border-t border-gray-800/50">
+        <div class="container mx-auto px-4">
+            <p class="mb-2">&copy; <span id="currentYear"></span> Vazou Aqui. Todos os direitos reservados.</p>
+            <p class="mb-4">Acesso exclusivo para membros com assinatura ativa.</p>
+            <p class="text-xs max-w-2xl mx-auto text-gray-500">
+                <strong>Disclaimer:</strong> Vazou Aqui é uma plataforma de agregação e indexação de links. Não hospedamos conteúdo. A distribuição de pornografia infantil é crime. Todos os links são de responsabilidade de seus respectivos criadores.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    //=====================================================================
+    // ✅ CONFIGURAÇÕES EDITÁVEIS ✅
+    // Altere aqui os links e os dados dos cards facilmente.
+    //=====================================================================
+    
+    const CONFIG = {
+        // Links dos conteúdos Premium
+        premiumLinks: {
+            tiktok: "/results?category=tiktok",
+            privyflix: "/results?category=onlyfans"
+        },
+        
+        // Cards de destaque (Premium)
+        premiumCards: [
+            { name: "TikTok Adulto APP", image: "https://tik.porn/apple-touch-icon.png", linkKey: "tiktok" },
+            { name: "PrivyFlix Liberado", image: "https://portaldozacarias.com.br/site//arquivos/imagens/imgeditor/13db97ee-b7a5-4958-b7cc-8ed0dc318db1.jpg", linkKey: "privyflix" },
+        ],
+        
+        // Cards da galeria principal
+galleryCards: [
+    { name: "Brutais", image: "https://s47.erome.com/4882/I9egOzw2/thumbs/9fPSuiXA.jpeg?v=1747071143", category: "Brutais" },
+    { name: "Nojentos", image: "https://s204.erome.com/2783/xZfloe2g/thumbs/HHUl32ML.jpg?v=1719295143", category: "Nojentos" },
+    { name: "Spanking", image: "https://s96.erome.com/6300/IaY0bS1E/thumbs/VjAMoZ3Q.jpg", category: "Spanking" },
+    { name: "Novinhas +18", image: "https://s95.erome.com/6392/aeeHnm6U/thumbs/U9XuFdLt.jpg?v=1761758119", category: "Novinhas 18" },
+    { name: "Amadores", image: "https://s45.erome.com/4317/6MYzS05r/thumbs/uHuY3aWK.jpg?v=1741044094", category: "Amadores" },
+    { name: "Ex Vingativa", image: "https://s45.erome.com/5432/trdvOeTU/thumbs/nWNyKmW8.jpg", category: "Ex Vingativa" },
+    { name: "Traição", image: "https://s61.erome.com/3800/Qhh4HEjW/thumbs/DrtLlDgc.jpg?v=1739325945", category: "Traição" },
+    { name: "Incesto Real", image: "https://s58.erome.com/3615/H7loaFhm/thumbs/CaaedfWJ.jpeg?v=1732512027", category: "Incesto Real" },
+    { name: "Recentes", image: "https://s78.erome.com/5904/QPgTdjbP/thumbs/XDgA9uTr.jpeg?v=1757116821", category: "Recentes" },
+    { name: "Putinhas", image: "https://s106.erome.com/6143/X48SN5fA/thumbs/RDW2248E.jpeg?v=1759375270", category: "Putinhas" },
+    { name: "Famosas", image: "https://s101.erome.com/6135/vWaUJAPw/thumbs/RfVurWGx.jpg?v=1759292201", category: "Famosas" },
+    { name: "Incesto", image: "https://s58.erome.com/3615/H7loaFhm/thumbs/KHzP1RZY.jpeg?v=1732512028", category: "Incesto" },
+    { name: "Escolares", image: "https://s85.erome.com/6368/gJcBdBY1/thumbs/2ZYio9c8.jpg?v=1761522506", category: "Escolares" },
+    { name: "Universitárias", image: "https://s40.erome.com/6052/WVviols5/thumbs/nK2jKnsN.jpg?v=1758488371", category: "Universitárias" },
+    { name: "Anal", image: "https://s201.erome.com/66/21VVOuo7/thumbs/6w0tD8OV.jpg?v=1758258187", category: "Anal" },
+    { name: "Casadas", image: "https://s104.erome.com/6476/Ip65IMP9/thumbs/Fg2Yxz83.jpeg?v=1762598606", category: "Casadas" },
+    { name: "Cornos", image: "https://s61.erome.com/6475/LQBWaxe0/thumbs/9AvccFkf.jpeg?v=1762594094", category: "Cornos" },
+    { name: "Swing", image: "https://s48.erome.com/6461/U0DH9Shn/thumbs/iyZeECMZ.jpg?v=1762450230", category: "Swing" },
+    { name: "Amador Caseiro", image: "https://s99.erome.com/2057/s0AJeLE3/thumbs/c7oPDVtD.jpeg?v=1704817199", category: "Amador Caseiro" },
+    { name: "Suruba", image: "https://s9.erome.com/6442/50AVpJYn/thumbs/7CVT4WbW.jpg?v=1762262521", category: "Suruba" },
+    { name: "Famosinhas", image: "https://s93.erome.com/6462/FUqX7y9h/thumbs/w6B1kcFm.jpeg?v=1762463459", category: "Famosinhas" },
+    { name: "Casais Reais", image: "https://s102.erome.com/5745/M0U1KwwL/thumbs/RYOpMqQp.jpg", category: "Casais Reais" },
+    { name: "Flagras", image: "https://s51.erome.com/6461/aQF0mzZc/thumbs/s6M3MqPZ.jpg?v=1762453511", category: "Flagras" },
+    { name: "Sexo em Público", image: "https://s92.erome.com/6162/F3MfY631/thumbs/vhrdNgce.jpg?v=1759556707", category: "Sexo em Público" },
+    { name: "Família Sacana", image: "https://s3.erome.com/5872/VOKD0mb8/thumbs/mCXcc44D.png?v=1761552352", category: "Família Sacana" },
+    { name: "D33P", image: "https://s98.erome.com/6423/p2XEWYjG/thumbs/iT8Ojl1A.jpg?v=1762080023", category: "deep" },
+    { name: "Spy Cam", image: "https://s79.erome.com/6366/CH6i9HCi/thumbs/l6fxtt4t.jpeg?v=1761504713", category: "Spy Cam" },
+    { name: "Brasileiras", image: "https://s77.erome.com/6371/hyZhRwFe/thumbs/tM501DYO.jpg?v=1761549732", category: "Brasileiras" }
+]
+    };
+    
+    //=====================================================================
+    // ⚙️ LÓGICA DA PÁGINA ⚙️
+    // Não é necessário editar abaixo desta linha.
+    //=====================================================================
+    
+    // Estado global do feed infinito
+    let currentSearchTerm = '';
+    let currentPage = 1;
+    let isLoading = false;
+    let hasMoreContent = true;
+    let relatedTermsIndex = 0;
+    let relatedTerms = [];
+    
+    // Imagem fallback para categorias sem thumbnail
+    const FALLBACK_IMAGE = 'https://via.placeholder.com/300x450/111111/4ADE80?text=Vazou+Aqui';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        /**
+         * Renderiza os cards Premium (Liberados)
+         */
+        function renderPremiumCards() {
+            const container = document.getElementById('premium-cards-container');
+            if (!container) return;
+            
+            let htmlContent = '';
+            CONFIG.premiumCards.forEach((model, index) => {
+                const link = CONFIG.premiumLinks[model.linkKey] || '#';
+                htmlContent += `
+                    <div class="zoom-in-fade relative rounded-lg overflow-hidden bg-[var(--card-bg-color)] shadow-2xl" style="animation-delay: ${index * 0.15 + 0.3}s;">
+                        <img src="${model.image}" alt="${model.name}" class="w-full h-48 object-cover opacity-30" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                            <i class="fas fa-unlock-alt text-4xl text-[var(--accent-color)] mb-3"></i>
+                            <p class="text-xl font-bold mb-4 text-[var(--highlight-color)]">${model.name}</p>
+                            <a href="${link}" target="_blank" class="action-button px-6 py-3 rounded-full font-semibold text-gray-900 bg-[var(--accent-color)] hover:bg-green-500 active:bg-green-600">
+                                <i class="fas fa-play mr-2"></i>Acessar Conteúdo
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        /**
+         * Renderiza os cards da galeria principal
+         */
+        function renderUnlockedCards() {
+            const container = document.getElementById('cards-container');
+            if (!container) return;
+
+            let htmlContent = '';
+            CONFIG.galleryCards.forEach((model, index) => {
+                const isNew = index < 2;
+                const newBadge = isNew ? `<div class="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full uppercase -rotate-6">Novo</div>` : '';
+
+                htmlContent += `
+                    <div onclick="loadCategory('${model.category}')" class="card-effect relative bg-[var(--card-bg-color)] rounded-lg overflow-hidden shadow-lg cursor-pointer block zoom-in-fade" style="animation-delay: ${index * 0.05 + 0.5}s;">
+                        <div style="position: relative; width: 100%; padding-bottom: 150%; overflow: hidden;">
+                            <img id="thumb-${index}" 
+                                 src="${model.image}" 
+                                 alt="${model.name}" 
+                                 style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" 
+                                 loading="lazy" 
+                                 decoding="async"
+                                 onerror="this.src='${FALLBACK_IMAGE}'; this.onerror=null;">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <p class="absolute bottom-2 left-3 right-3 text-white text-base font-semibold truncate">${model.name}</p>
+                        ${newBadge}
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlContent;
+            
+            // Atualizar thumbnails via API (desabilitado temporariamente)
+            // updateCategoryThumbnails();
+        }
+        
+        /**
+         * Atualiza thumbnails das categorias via API
+         */
+        async function updateCategoryThumbnails() {
+            try {
+                console.log('Atualizando thumbnails das categorias...');
+                
+                // Pegar categorias em lotes de 5
+                const categories = CONFIG.galleryCards.map(card => card.category);
+                
+                for (let i = 0; i < categories.length; i += 5) {
+                    const batch = categories.slice(i, i + 5);
+                    
+                    const response = await fetch('/category-thumbnails', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ categories: batch })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success && data.thumbnails) {
+                        // Atualizar imagens
+                        CONFIG.galleryCards.forEach((card, index) => {
+                            if (data.thumbnails[card.category]) {
+                                const img = document.getElementById(`thumb-${index}`);
+                                if (img) {
+                                    img.src = data.thumbnails[card.category];
+                                    console.log(`Thumbnail atualizada: ${card.category}`);
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Delay entre lotes para não sobrecarregar
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+                
+                console.log('Thumbnails atualizadas com sucesso!');
+            } catch (error) {
+                console.error('Erro ao atualizar thumbnails:', error);
+            }
+        }
+        
+        /**
+         * Carrega vídeos de uma categoria (com feed infinito)
+         */
+        async function loadCategory(category) {
+            const resultsSection = document.getElementById('results-section');
+            const resultsTitle = document.getElementById('results-title');
+            const loadingState = document.getElementById('loading-state');
+            const videosGrid = document.getElementById('videos-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            // Reset do estado
+            currentSearchTerm = category;
+            currentPage = 1;
+            hasMoreContent = true;
+            relatedTermsIndex = 0;
+            relatedTerms = [];
+            
+            // Mostrar seção e loading
+            resultsSection.classList.add('active');
+            loadingState.classList.remove('hidden');
+            videosGrid.innerHTML = '';
+            emptyState.classList.add('hidden');
+            resultsTitle.textContent = category;
+            
+            // Scroll suave para resultados
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Carregar primeira página
+            await loadMoreVideos();
+        }
+        
+        /**
+         * Carrega mais vídeos (feed infinito)
+         */
+        async function loadMoreVideos() {
+            if (isLoading || !hasMoreContent) return;
+            
+            isLoading = true;
+            const loadingState = document.getElementById('loading-state');
+            const videosGrid = document.getElementById('videos-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            loadingState.classList.remove('hidden');
+            
+            try {
+                // Se passou da página 5, buscar termos relacionados
+                let searchTerm = currentSearchTerm;
+                if (currentPage > 5 && relatedTerms.length === 0) {
+                    console.log('Buscando termos relacionados...');
+                    const relatedResponse = await fetch('/related-terms', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ search_term: currentSearchTerm })
+                    });
+                    const relatedData = await relatedResponse.json();
+                    if (relatedData.success) {
+                        relatedTerms = relatedData.related_terms || [];
+                        currentPage = 1;
+                        relatedTermsIndex = 0;
+                    }
+                }
+                
+                // Se tem termos relacionados, usar o próximo
+                if (relatedTerms.length > 0 && currentPage > 3) {
+                    searchTerm = relatedTerms[relatedTermsIndex % relatedTerms.length];
+                    console.log(`Usando termo relacionado: ${searchTerm}`);
+                    currentPage = 1;
+                    relatedTermsIndex++;
+                }
+                
+                const response = await fetch('/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ search_term: searchTerm, page: currentPage })
+                });
+                
+                const data = await response.json();
+                loadingState.classList.add('hidden');
+                
+                if (data.success && data.videos && data.videos.length > 0) {
+                    appendVideos(data.videos);
+                    currentPage++;
+                    
+                    // Mostrar botão "Carregar Mais"
+                    const loadMoreBtn = document.getElementById('load-more-container');
+                    if (loadMoreBtn) {
+                        loadMoreBtn.classList.remove('hidden');
+                    }
+                    
+                    // Se retornou menos de 20, pode ter acabado
+                    if (data.videos.length < 20 && relatedTerms.length === 0) {
+                        hasMoreContent = false;
+                    }
+                } else {
+                    // Sem resultados, tentar termo relacionado
+                    if (relatedTerms.length === 0) {
+                        console.log('Sem resultados, buscando termos relacionados...');
+                        const relatedResponse = await fetch('/related-terms', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ search_term: currentSearchTerm })
+                        });
+                        const relatedData = await relatedResponse.json();
+                        if (relatedData.success) {
+                            relatedTerms = relatedData.related_terms || [];
+                            relatedTermsIndex = 0;
+                            currentPage = 1;
+                            // Tentar novamente com termo relacionado
+                            isLoading = false;
+                            await loadMoreVideos();
+                            return;
+                        }
+                    }
+                    
+                    if (videosGrid.children.length === 0) {
+                        emptyState.classList.remove('hidden');
+                    }
+                    hasMoreContent = false;
+                }
+            } catch (error) {
+                console.error('Erro ao carregar vídeos:', error);
+                loadingState.classList.add('hidden');
+                if (videosGrid.children.length === 0) {
+                    emptyState.classList.remove('hidden');
+                }
+                hasMoreContent = false;
+            }
+            
+            isLoading = false;
+        }
+        
+        /**
+         * Adiciona vídeos ao grid (para feed infinito)
+         */
+        function appendVideos(videos) {
+            const videosGrid = document.getElementById('videos-grid');
+            
+            videos.forEach((video, index) => {
+                console.log('Vídeo recebido:', video);
+                
+                const thumbs = video.thumbnails || [];
+                const mainThumb = thumbs[0] || '';
+                const isVideo = video.type === 'video' || (video.type === 'album' && video.total_videos > 0);
+                
+                // Verificar se tem URL válida
+                const videoUrl = video.primary_url || (video.videos && video.videos[0] && video.videos[0].video_url);
+                
+                // Pular se for álbum só com fotos (sem vídeo)
+                if (!isVideo || !videoUrl) {
+                    console.warn('⏭️ Pulando - sem vídeo (apenas fotos):', video.title);
+                    return; // Não adiciona ao grid
+                }
+                
+                console.log('URL do vídeo:', videoUrl);
+                console.log('Todos os vídeos do álbum:', video.videos);
+                
+                const card = document.createElement('div');
+                card.className = 'video-thumb zoom-in-fade';
+                card.style.animationDelay = `${index * 0.05}s`;
+                
+                // Passar todos os vídeos do álbum para o modal
+                card.onclick = () => openVideoModal(videoUrl, video.videos || []);
+                card.style.cursor = 'pointer';
+                
+                // Sem preload - deixar lazy loading fazer seu trabalho
+                
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${mainThumb || FALLBACK_IMAGE}" 
+                             alt="${video.title}" 
+                             loading="lazy" 
+                             class="w-full h-48 object-cover rounded"
+                             onerror="this.src='${FALLBACK_IMAGE}'; this.onerror=null;">
+                        ${isVideo && videoUrl ? `
+                            <div class="play-overlay">
+                                <div class="play-icon">
+                                    <i class="fas fa-play text-gray-900 text-xl"></i>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="mt-2">
+                        <p class="text-white text-sm font-medium line-clamp-2" title="${video.title || 'Sem título'}">${video.title || 'Sem título'}</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-gray-400 text-xs">
+                                ${video.total_videos > 0 ? `<i class="fas fa-video mr-1"></i>${video.total_videos}` : ''}
+                                ${video.total_photos > 0 ? `<i class="fas fa-image ml-2 mr-1"></i>${video.total_photos}` : ''}
+                            </p>
+                            <p class="text-green-400 text-xs font-semibold">
+                                <i class="fas fa-play-circle mr-1"></i>HD
+                            </p>
+                        </div>
+                    </div>
+                `;
+                
+                videosGrid.appendChild(card);
+            });
+        }
+
+        // Define o ano atual no copyright do rodapé
+        const yearElement = document.getElementById('currentYear');
+        if(yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+        // Tornar funções globais
+        window.loadCategory = loadCategory;
+        window.appendVideos = appendVideos;
+
+        // Inicializa a renderização de todo o conteúdo dinâmico
+        renderPremiumCards();
+        renderUnlockedCards();
+    });
+    
+    // Funções globais para modal de vídeo
+    let useProxy = false; // Controla se deve usar proxy
+    
+    async function openVideoModal(videoUrl) {
+        if (!videoUrl) {
+            console.error('❌ URL do vídeo não fornecida');
+            return;
+        }
+        
+        console.log('🎬 Abrindo modal com URL:', videoUrl);
+        
+        const modal = document.getElementById('videoModal');
+        const video = document.getElementById('modalVideo');
+        const loading = document.getElementById('video-loading');
+        
+        // Mostrar loading
+        if (loading) loading.style.display = 'block';
+        
+        // Parar vídeo anterior
+        video.pause();
+        video.currentTime = 0;
+        video.removeAttribute('src');
+        
+        // Mostrar modal
+        modal.classList.add('active');
+        
+        try {
+            if (!useProxy) {
+                console.log('⚡ Tentando URL direta...');
+                // Tentar URL direta primeiro
+                await loadVideoWithUrl(videoUrl, false);
+            } else {
+                console.log('🔄 Usando proxy para streaming...');
+                // Se falhou, usar proxy
+                await loadVideoWithUrl(videoUrl, true);
+            }
+        } catch (err) {
+            console.error('❌ Erro ao abrir modal:', err);
+            alert('Erro ao carregar vídeo. Tente outro.');
+            useProxy = false;
+            if (loading) loading.style.display = 'none';
+        }
+        
+        // Fechar com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeVideoModal();
+            }
+        });
+    }
+    
+    async function loadVideoWithUrl(videoUrl, useProxyUrl) {
+        const video = document.getElementById('modalVideo');
+        const loading = document.getElementById('video-loading');
+        
+        return new Promise((resolve, reject) => {
+            const finalUrl = useProxyUrl 
+                ? `/video-proxy?url=${encodeURIComponent(videoUrl)}` 
+                : videoUrl;
+            
+            console.log(`📍 Carregando: ${useProxyUrl ? 'PROXY' : 'DIRETO'}`);
+            
+            video.src = finalUrl;
+            
+            // Timeout mais agressivo (10s) para falhar rápido e tentar proxy
+            const timeout = setTimeout(() => {
+                console.warn('⏱️ Timeout ao carregar vídeo (10s)');
+                video.pause();
+                reject(new Error('Timeout'));
+            }, 10000);
+            
+            video.onloadstart = () => {
+                console.log('� Video: loadstart');
+                if (loading) loading.style.display = 'block';
+            };
+            
+            video.onloadedmetadata = () => {
+                console.log('📊 Video: loadedmetadata');
+                clearTimeout(timeout);
+                if (loading) loading.style.display = 'none';
+            };
+            
+            video.oncanplay = () => {
+                console.log('▶️ Video: canplay - iniciando reprodução');
+                clearTimeout(timeout);
+                if (loading) loading.style.display = 'none';
+            };
+            
+            video.onerror = (e) => {
+                clearTimeout(timeout);
+                console.error('❌ Video error:', video.error);
+                if (video.error) {
+                    console.error('  Code:', video.error.code, 'Message:', video.error.message);
+                }
+                
+                // Se falhou e não está usando proxy, tentar com proxy
+                if (!useProxyUrl) {
+                    console.log('🔄 URL direta falhou, tentando com proxy...');
+                    useProxy = true;
+                    loadVideoWithUrl(videoUrl, true).then(resolve).catch(reject);
+                } else {
+                    reject(new Error(`Video error: ${video.error?.message || 'Unknown'}`));
+                }
+            };
+            
+            // Tentar reproduzir
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('✅ Vídeo reproduzindo!');
+                    if (!useProxyUrl) useProxy = false; // Reset para próximo vídeo
+                    clearTimeout(timeout);
+                    resolve();
+                }).catch(err => {
+                    clearTimeout(timeout);
+                    console.error('❌ Erro ao reproduzir:', err);
+                    
+                    // Se falhar em reproduzir, tentar com proxy
+                    if (!useProxyUrl) {
+                        console.log('🔄 Reprodução falhou, tentando com proxy...');
+                        useProxy = true;
+                        loadVideoWithUrl(videoUrl, true).then(resolve).catch(reject);
+                    } else {
+                        reject(err);
+                    }
+                });
+            } else {
+                resolve();
+            }
+    
+    // VIDEO MODAL FUNCTIONS
+    let useProxy = false;
+    let currentPlaylist = [];
+    
+    async function openVideoModal(videoUrl, allVideos = []) {
+        if (!videoUrl) return;
+        currentPlaylist = (allVideos || []).filter(v => v.video_url);
+        const modal = document.getElementById('videoModal');
+        const video = document.getElementById('modalVideo');
+        const loading = document.getElementById('video-loading');
+        const playlist = document.getElementById('video-playlist');
+        const playlistItems = document.getElementById('playlist-items');
+        
+        if (loading) loading.style.display = 'block';
+        video.pause();
+        video.currentTime = 0;
+        video.removeAttribute('src');
+        
+        if (currentPlaylist.length > 1) {
+            playlistItems.innerHTML = currentPlaylist.map((v, idx) => 
+                `<button onclick="loadPlaylistVideo(${idx})" style="padding: 6px 10px; background: ${idx === 0 ? '#4ADE80' : '#333'}; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px;">Video ${idx + 1}</button>`
+            ).join('');
+            playlist.style.display = 'block';
+        } else {
+            playlist.style.display = 'none';
+        }
+        
+        modal.classList.add('active');
+        
+        try {
+            await loadVideoWithUrl(videoUrl, useProxy);
+        } catch (err) {
+            console.error('Erro:', err);
+            alert('Erro ao carregar vídeo');
+            useProxy = false;
+            if (loading) loading.style.display = 'none';
+        }
+    }
+    
+    function loadPlaylistVideo(index) {
+        if (index >= 0 && index < currentPlaylist.length) {
+            openVideoModal(currentPlaylist[index].video_url, currentPlaylist);
+        }
+    }
+    
+    async function loadVideoWithUrl(videoUrl, useProxyUrl) {
+        const video = document.getElementById('modalVideo');
+        const loading = document.getElementById('video-loading');
+        return new Promise((resolve, reject) => {
+            const finalUrl = useProxyUrl ? `/video-proxy?url=${encodeURIComponent(videoUrl)}` : videoUrl;
+            video.src = finalUrl;
+            const timeout = setTimeout(() => {
+                video.pause();
+                reject(new Error('Timeout'));
+            }, 10000);
+            
+            video.onloadstart = () => { if (loading) loading.style.display = 'block'; };
+            video.onloadedmetadata = () => { clearTimeout(timeout); if (loading) loading.style.display = 'none'; };
+            video.oncanplay = () => { clearTimeout(timeout); if (loading) loading.style.display = 'none'; };
+            
+            video.onerror = () => {
+                clearTimeout(timeout);
+                if (!useProxyUrl && video.error?.code === 4) {
+                    useProxy = true;
+                    loadVideoWithUrl(videoUrl, true).then(resolve).catch(reject);
+                } else {
+                    reject(new Error(video.error?.message || 'Unknown'));
+                }
+            };
+            
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    if (!useProxyUrl) useProxy = false;
+                    clearTimeout(timeout);
+                    resolve();
+                }).catch(err => {
+                    clearTimeout(timeout);
+                    if (!useProxyUrl) {
+                        useProxy = true;
+                        loadVideoWithUrl(videoUrl, true).then(resolve).catch(reject);
+                    } else {
+                        reject(err);
+                    }
+                });
+            } else {
+                resolve();
+            }
+        });
+    }
+    
+    function closeVideoModal() {
+        const modal = document.getElementById('videoModal');
+        const video = document.getElementById('modalVideo');
+        video.onloadstart = null;
+        video.onloadedmetadata = null;
+        video.oncanplay = null;
+        video.onerror = null;
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        modal.classList.remove('active');
+    }
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeVideoModal();
+    });
+    const videoModalEl = document.getElementById('videoModal');
+    if (videoModalEl) {
+        videoModalEl.addEventListener('click', (e) => {
+            if (e.target.id === 'videoModal') closeVideoModal();
+        });
+    }
+    
+    function closeResults() {
+        const resultsSection = document.getElementById('results-section');
+        resultsSection.classList.remove('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    window.addEventListener('scroll', () => {
+        const resultsSection = document.getElementById('results-section');
+        if (!resultsSection.classList.contains('active')) return;
+        
+        const scrollPosition = window.innerHeight + window.scrollY;
+        const threshold = document.documentElement.scrollHeight - 800;
+        
+        if (scrollPosition >= threshold && !isLoading && hasMoreContent) {
+            console.log('Carregando mais vídeos...');
+            loadMoreVideos();
+        }
+    });
+    </script>
+</body>
+</html>

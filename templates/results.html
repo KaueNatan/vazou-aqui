@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erome Video Search</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { box-sizing: border-box; }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .video-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            will-change: transform;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-card:hover .play-overlay {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .thumbnail-wrapper {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #1f2937;
+            overflow: hidden;
+        }
+        
+        .thumbnail-wrapper.grid {
+            display: grid;
+        }
+        
+        .thumbnail-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-card:hover .thumbnail-img {
+            transform: scale(1.05);
+        }
+        
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+        
+        .play-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .play-icon i {
+            color: #1f2937;
+            font-size: 28px;
+            margin-left: 4px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #374151;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Modal de vídeo */
+        .video-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        .video-modal-content {
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            position: relative;
+        }
+        
+        .video-modal video {
+            width: 100%;
+            height: auto;
+            max-height: 90vh;
+            background: #000;
+        }
+        
+        .video-modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .video-modal-close:hover {
+            background: white;
+            transform: rotate(90deg);
+        }
+        
+        .video-modal-close i {
+            color: #1f2937;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-800 sticky top-0 z-10 shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="text-center md:text-left flex items-center gap-4">
+                    <a href="/" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </a>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">
+                            <i class="fas fa-play-circle text-blue-500 mr-2"></i>
+                            Vazou Aqui
+                        </h1>
+                        <p class="text-gray-400 text-sm">Busque e assista vídeos</p>
+                    </div>
+                </div>
+                
+                <!-- Search Form -->
+                <div class="flex-1 max-w-2xl">
+                    <form id="searchForm" class="flex gap-2">
+                        <div class="flex-1 relative">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="Digite uma categoria (ex: amateur, cosplay, etc.)" 
+                                class="w-full px-4 py-3 rounded-lg bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                id="clearSearch" 
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white hidden"
+                            >
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors flex items-center gap-2"
+                        >
+                            <i class="fas fa-search"></i>
+                            <span class="hidden sm:inline">Buscar</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Loading State -->
+        <div id="loading" class="hidden text-center py-12">
+            <div class="loading mx-auto mb-4"></div>
+            <p class="text-gray-400">Carregando vídeos...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error" class="hidden bg-red-900/50 border border-red-700 text-red-200 p-6 rounded-lg text-center mb-6">
+            <i class="fas fa-exclamation-triangle text-2xl mb-2"></i>
+            <p id="errorMessage" class="font-semibold"></p>
+        </div>
+
+        <!-- Results Info -->
+        <div id="resultsInfo" class="hidden mb-6 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 id="searchResultsTitle" class="text-xl font-bold text-white"></h2>
+                    <p id="resultsCount" class="text-gray-400"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Grid -->
+        <div id="videosContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Videos will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 fade-in">
+            <i class="fas fa-film text-6xl text-gray-600 mb-4"></i>
+            <h3 class="text-2xl font-bold text-gray-400 mb-2">Nenhum vídeo encontrado</h3>
+            <p class="text-gray-500 max-w-md mx-auto">
+                Tente buscar por categorias diferentes ou explore os vídeos em tendência.
+            </p>
+        </div>
+
+        <!-- Load More Button -->
+        <div id="loadMoreContainer" class="hidden text-center mt-8">
+            <button 
+                id="loadMoreBtn" 
+                class="px-8 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-semibold transition-colors"
+            >
+                Carregar Mais Vídeos
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal de vídeo -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <button class="video-modal-close" onclick="videoApp.closeVideoModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <video id="modalVideo" controls preload="auto" controlsList="nodownload">
+                Seu navegador não suporta reprodução de vídeo.
+            </video>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 mt-12">
+        <div class="container mx-auto px-4 py-6 text-center">
+            <p class="text-gray-400">
+                &copy; 2024 Erome Video Search. Desenvolvido com Flask e Python.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        class VideoApp {
+            constructor() {
+                this.currentPage = 1;
+                this.currentSearchTerm = '';
+                this.isLoading = false;
+                
+                this.initializeEventListeners();
+                this.initVideoPlayer();
+                
+                // Verificar se veio de uma categoria
+                const urlParams = new URLSearchParams(window.location.search);
+                const category = urlParams.get('category');
+                
+                if (category) {
+                    // Carregar categoria específica
+                    document.getElementById('searchInput').value = category;
+                    this.currentSearchTerm = category;
+                    this.searchVideos(category, 1);
+                } else {
+                    // Carregar trending
+                    this.loadTrendingVideos();
+                }
+            }
+            
+            initializeEventListeners() {
+                // Search form
+                document.getElementById('searchForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSearch();
+                });
+                
+                // Clear search
+                document.getElementById('clearSearch').addEventListener('click', () => {
+                    this.clearSearch();
+                });
+                
+                // Load more
+                document.getElementById('loadMoreBtn').addEventListener('click', () => {
+                    this.loadMoreVideos();
+                });
+                
+                // Search input events
+                const searchInput = document.getElementById('searchInput');
+                searchInput.addEventListener('input', () => {
+                    this.toggleClearButton();
+                });
+            }
+            
+            toggleClearButton() {
+                const clearBtn = document.getElementById('clearSearch');
+                const searchInput = document.getElementById('searchInput');
+                clearBtn.style.display = searchInput.value ? 'block' : 'none';
+            }
+            
+            clearSearch() {
+                document.getElementById('searchInput').value = '';
+                this.toggleClearButton();
+                this.loadTrendingVideos();
+            }
+            
+            async handleSearch() {
+                const searchInput = document.getElementById('searchInput');
+                const searchTerm = searchInput.value.trim();
+                
+                if (!searchTerm) {
+                    this.showError('Por favor, digite um termo para busca');
+                    return;
+                }
+                
+                this.currentSearchTerm = searchTerm;
+                this.currentPage = 1;
+                await this.searchVideos(searchTerm, 1);
+            }
+            
+            async searchVideos(searchTerm, page) {
+                this.setLoading(true);
+                this.hideError();
+                
+                try {
+                    const response = await fetch('/search', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            search_term: searchTerm,
+                            page: page
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        if (page === 1) {
+                            this.displayVideos(data.videos, true);
+                            this.showResultsInfo(searchTerm, data.total_results);
+                        } else {
+                            this.displayVideos(data.videos, false);
+                        }
+                        
+                        this.toggleLoadMoreButton(data.videos.length > 0);
+                    } else {
+                        this.showError(data.message || 'Erro na busca');
+                        this.showEmptyState();
+                    }
+                } catch (error) {
+                    console.error('Erro:', error);
+                    this.showError('Erro de conexão. Tente novamente.');
+                    this.showEmptyState();
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+            
+            async loadTrendingVideos() {
+                this.setLoading(true);
+                this.hideError();
+                this.currentSearchTerm = '';
+                this.currentPage = 1;
+                
+                try {
+                    const response = await fetch('/trending');
+                    const data = await response.json();
+                    
+                    console.log('Trending data:', data); // DEBUG
+                    
+                    if (data.success) {
+                        const videos = data.videos || [];
+                        console.log('Videos count:', videos.length); // DEBUG
+                        console.log('First video:', videos[0]); // DEBUG
+                        
+                        this.displayVideos(videos, true);
+                        this.showResultsInfo('Vídeos em Tendência', data.total_results || videos.length);
+                        this.toggleLoadMoreButton(false);
+                    } else {
+                        this.showError(data.message || 'Erro ao carregar tendências');
+                    }
+                } catch (error) {
+                    console.error('Erro:', error);
+                    this.showError('Erro de conexão. Tente novamente.');
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+            
+            async loadMoreVideos() {
+                if (this.isLoading) return;
+                
+                this.currentPage++;
+                await this.searchVideos(this.currentSearchTerm, this.currentPage);
+            }
+            
+            displayVideos(videos, clear = true) {
+                const container = document.getElementById('videosContainer');
+                
+                console.log('displayVideos called with:', videos); // DEBUG
+                
+                if (clear) {
+                    container.innerHTML = '';
+                }
+                
+                if (!videos || videos.length === 0) {
+                    if (clear) {
+                        this.showEmptyState();
+                    }
+                    return;
+                }
+                
+                this.hideEmptyState();
+                
+                videos.forEach((video, index) => {
+                    try {
+                        const videoCard = this.createVideoCard(video);
+                        container.appendChild(videoCard);
+                    } catch (err) {
+                        console.error('Error creating card for video', index, ':', err, video);
+                    }
+                });
+            }
+            
+            createVideoCard(item) {
+                console.log('Creating card for item:', item); // DEBUG
+                
+                if (!item) {
+                    console.error('Item is null/undefined');
+                    return document.createElement('div');
+                }
+                
+                const card = document.createElement('div');
+                card.className = 'video-card bg-gray-800 rounded-lg overflow-hidden fade-in';
+                
+                const isVideo = item.type === 'video';
+                const isPhoto = item.type === 'photo';
+                const isAlbum = item.type === 'album';
+                const hasMultipleThumbs = item.thumbnails && Array.isArray(item.thumbnails) && item.thumbnails.length > 1;
+                
+                // Construir thumbnails (grid se álbum, single se individual)
+                let thumbnailHTML = '';
+                
+                // Garantir que thumbnails existe e é array
+                const thumbnails = Array.isArray(item.thumbnails) ? item.thumbnails : [];
+                
+                if (hasMultipleThumbs && isAlbum) {
+                    // Grid de thumbnails para álbum
+                    const thumbs = thumbnails.slice(0, 4);
+                    const gridClass = thumbs.length === 2 ? 'grid-cols-2' : 'grid-cols-2';
+                    thumbnailHTML = `
+                        <div class="thumbnail-wrapper grid ${gridClass} gap-1">
+                            ${thumbs.map(thumb => `
+                                <img src="${thumb}" alt="" class="thumbnail-img w-full h-full object-cover" loading="lazy">
+                            `).join('')}
+                            ${isVideo || item.total_videos > 0 ? `
+                                <div class="play-overlay">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    // Thumbnail única
+                    const mainThumb = thumbnails.length > 0 ? thumbnails[0] : 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"%3E%3Crect fill="%23374151" width="400" height="225"/%3E%3Ctext fill="%239CA3AF" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3ESem imagem%3C/text%3E%3C/svg%3E';
+                    thumbnailHTML = `
+                        <div class="thumbnail-wrapper">
+                            <img 
+                                src="${mainThumb}" 
+                                alt="${this.escapeHtml(item.title)}"
+                                class="thumbnail-img"
+                                loading="lazy"
+                            >
+                            ${isVideo ? `
+                                <div class="play-overlay">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+                
+                // Construir informações de mídia
+                let mediaInfo = '';
+                if (isAlbum) {
+                    const parts = [];
+                    if (item.total_videos > 0) parts.push(`<i class="fas fa-video"></i> ${item.total_videos}`);
+                    if (item.total_photos > 0) parts.push(`<i class="fas fa-image"></i> ${item.total_photos}`);
+                    mediaInfo = parts.join('<span class="mx-2">•</span>');
+                } else if (isVideo) {
+                    mediaInfo = '<i class="fas fa-video"></i> Vídeo';
+                } else if (isPhoto) {
+                    mediaInfo = '<i class="fas fa-image"></i> Foto';
+                }
+                
+                const title = item.title || 'Sem título';
+                const albumUrl = item.album_url || '#';
+                
+                card.innerHTML = `
+                    ${thumbnailHTML}
+                    <div class="p-3">
+                        <h3 class="font-medium text-white text-sm mb-2 line-clamp-2" title="${title}">
+                            ${this.escapeHtml(title)}
+                        </h3>
+                        <div class="flex justify-between items-center text-xs text-gray-400">
+                            <span class="flex items-center gap-1">
+                                ${mediaInfo}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                
+                // Adicionar evento de clique apenas para vídeos
+                if ((isVideo || (isAlbum && item.total_videos > 0)) && item.primary_url) {
+                    const thumbnail = card.querySelector('.thumbnail-wrapper');
+                    if (thumbnail) {
+                        thumbnail.style.cursor = 'pointer';
+                        thumbnail.addEventListener('click', () => {
+                            console.log('Card clicked, primary_url:', item.primary_url); // DEBUG
+                            this.openVideoModal(item.primary_url);
+                        });
+                    }
+                } else {
+                    console.warn('Video/Album without primary_url or not clickable:', item); // DEBUG
+                }
+                
+                return card;
+            }
+            
+            openVideoModal(videoUrl) {
+                if (!videoUrl) {
+                    console.error('Video URL is empty');
+                    return;
+                }
+                
+                console.log('Opening video modal with URL:', videoUrl); // DEBUG
+                
+                const modal = document.getElementById('videoModal');
+                const video = document.getElementById('modalVideo');
+                
+                video.src = videoUrl;
+                video.load(); // Forçar carregamento
+                modal.classList.add('active');
+                
+                // Tentar reproduzir
+                video.play().catch(err => {
+                    console.error('Error playing video:', err);
+                });
+                
+                // Fechar com ESC
+                document.addEventListener('keydown', this.handleEscKey);
+                
+                // Fechar ao clicar fora
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        this.closeVideoModal();
+                    }
+                });
+            }
+            
+            closeVideoModal() {
+                const modal = document.getElementById('videoModal');
+                const video = document.getElementById('modalVideo');
+                
+                video.pause();
+                video.src = '';
+                video.load(); // Limpar buffer
+                modal.classList.remove('active');
+                
+                document.removeEventListener('keydown', this.handleEscKey);
+            }
+            
+            handleEscKey = (e) => {
+                if (e.key === 'Escape') {
+                    this.closeVideoModal();
+                }
+            }
+            
+            initVideoPlayer() {
+                const video = document.getElementById('modalVideo');
+                
+                video.addEventListener('error', (e) => {
+                    console.error('Video error:', e);
+                    console.error('Video error code:', video.error?.code);
+                    console.error('Video error message:', video.error?.message);
+                    console.error('Video src:', video.src);
+                });
+                
+                video.addEventListener('loadedmetadata', () => {
+                    console.log('Video loaded successfully');
+                    console.log('Duration:', video.duration);
+                });
+            }
+            
+            showResultsInfo(searchTerm, totalResults) {
+                const infoDiv = document.getElementById('resultsInfo');
+                const title = document.getElementById('searchResultsTitle');
+                const count = document.getElementById('resultsCount');
+                
+                title.textContent = searchTerm === 'Vídeos em Tendência' 
+                    ? 'Vídeos em Tendência' 
+                    : `Resultados para: "${searchTerm}"`;
+                
+                count.textContent = `${totalResults} vídeo${totalResults !== 1 ? 's' : ''} encontrado${totalResults !== 1 ? 's' : ''}`;
+                infoDiv.classList.remove('hidden');
+            }
+            
+            showError(message) {
+                const errorDiv = document.getElementById('error');
+                const errorMessage = document.getElementById('errorMessage');
+                
+                errorMessage.textContent = message;
+                errorDiv.classList.remove('hidden');
+            }
+            
+            hideError() {
+                document.getElementById('error').classList.add('hidden');
+            }
+            
+            showEmptyState() {
+                document.getElementById('emptyState').classList.remove('hidden');
+                document.getElementById('videosContainer').innerHTML = '';
+            }
+            
+            hideEmptyState() {
+                document.getElementById('emptyState').classList.add('hidden');
+            }
+            
+            setLoading(loading) {
+                this.isLoading = loading;
+                const loadingDiv = document.getElementById('loading');
+                
+                if (loading) {
+                    loadingDiv.classList.remove('hidden');
+                } else {
+                    loadingDiv.classList.add('hidden');
+                }
+            }
+            
+            toggleLoadMoreButton(show) {
+                const container = document.getElementById('loadMoreContainer');
+                container.classList.toggle('hidden', !show);
+            }
+            
+            escapeHtml(unsafe) {
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+        }
+        
+        // Inicializar a aplicação quando o DOM estiver carregado
+        let videoApp;
+        document.addEventListener('DOMContentLoaded', () => {
+            videoApp = new VideoApp();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazou Aqui - Conteúdo Exclusivo</title>
+    
+    <link rel="icon" href="https://i.ibb.co/Rk1fzhHR/baixados-2.png">
+    <meta name="robots" content="noindex, nofollow, nosnippet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" async />
+
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    fbq('init', '1267090394788399');
+    fbq('init', '4110977422458374');
+    fbq('track', 'PageView');
+
+    if (!localStorage.getItem('purchaseEventFired')) {
+      fbq('track', 'Purchase', {
+        value: 5.90,
+        currency: 'BRL'
+      });
+      localStorage.setItem('purchaseEventFired', 'true');
+      console.log('Pixel: Evento de Purchase (R$ 5,90) disparado e registrado.');
+    } else {
+      console.log('Pixel: Evento de Purchase já registrado anteriormente.');
+    }
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1267090394788399&ev=PageView&noscript=1" />
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4110977422458374&ev=PageView&noscript=1" />
+    </noscript>
+    <style>
+        :root {
+            --bg-color: #0A0A0A;
+            --card-bg-color: #111111;
+            --text-color: #E5E7EB;
+            --highlight-color: #FFFFFF;
+            --accent-color: #4ADE80; /* Verde Vibrante */
+            --subtle-text-color: #9CA3AF;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card-effect {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform, box-shadow;
+            border: 1px solid transparent;
+        }
+        .card-effect:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px -5px rgba(74, 222, 128, 0.1), 0 8px 10px -6px rgba(74, 222, 128, 0.1);
+        }
+        .card-effect:active {
+            transform: scale(0.98) translateY(-2px);
+        }
+        .action-button {
+            transition: all 0.3s ease;
+        }
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.3);
+        }
+        .action-button:active {
+            transform: scale(0.95);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .zoom-in-fade {
+            animation: zoomInFade 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0;
+        }
+        @keyframes zoomInFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, var(--accent-color), #2DD4BF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky top-0 z-20 bg-black/50 backdrop-blur-lg border-b border-gray-800/50">
+        <nav class="container mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <img src="https://i.ibb.co/Rk1fzhHR/baixados-2.png" alt="Logo Vazou Aqui" class="h-8 w-8 object-contain">
+                <h1 class="text-2xl font-extrabold text-white tracking-tight">Vazou Aqui</h1>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 py-12">
+        <div class="bg-red-600/10 border border-red-600 text-red-100 text-center p-4 rounded-lg mb-8 shadow-lg fade-in">
+            <p class="text-sm font-semibold">
+                <i class="fas fa-exclamation-triangle mr-2"></i><strong>ATENÇÃO:</strong> Esta plataforma <strong>NÃO</strong> apoia ou contém pornografia infantil. Isso é crime.
+            </p>
+        </div>
+
+        <div class="bg-gray-900/50 border border-gray-800 text-white text-center p-4 rounded-lg mb-12 shadow-lg fade-in" style="animation-delay: 0.2s;">
+            <p class="text-base">
+                <i class="fas fa-crown text-yellow-400 mr-2"></i>Bem-vindo de volta, assinante premium!
+            </p>
+        </div>
+        
+        <div id="premium-cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+        </div>
+
+        <h2 class="text-3xl font-bold mb-6 text-highlight-color fade-in" style="animation-delay: 0.4s;">Galeria Completa</h2>
+
+        <div id="cards-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 sm:gap-6">
+        </div>
+    </main>
+
+    <footer class="bg-neutral-900/50 text-subtle-text-color text-sm text-center py-8 mt-12 border-t border-gray-800/50">
+        <div class="container mx-auto px-4">
+            <p class="mb-2">&copy; <span id="currentYear"></span> Vazou Aqui. Todos os direitos reservados.</p>
+            <p class="mb-4">Acesso exclusivo para membros com assinatura ativa.</p>
+            <p class="text-xs max-w-2xl mx-auto text-gray-500">
+                <strong>Disclaimer:</strong> Vazou Aqui é uma plataforma de agregação e indexação de links. Não hospedamos conteúdo. A distribuição de pornografia infantil é crime. Todos os links são de responsabilidade de seus respectivos criadores.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    //=====================================================================
+    // ✅ CONFIGURAÇÕES EDITÁVEIS ✅
+    // Altere aqui os links e os dados dos cards facilmente.
+    //=====================================================================
+    
+    const CONFIG = {
+        // Links dos conteúdos Premium
+        premiumLinks: {
+            tiktok: "https://tik.porn/",
+            privyflix: "http://ofertapriv.fun/area-de-membros/bonus-packs"
+        },
+        
+        // Cards de destaque (Premium)
+        premiumCards: [
+            { name: "TikTok Adulto APP", image: "https://tik.porn/apple-touch-icon.png", linkKey: "tiktok" },
+            { name: "PrivyFlix Liberado", image: "https://portaldozacarias.com.br/site//arquivos/imagens/imgeditor/13db97ee-b7a5-4958-b7cc-8ed0dc318db1.jpg", linkKey: "privyflix" },
+        ],
+        
+        // Cards da galeria principal
+galleryCards: [
+    { name: "Brutais", image: "https://s47.erome.com/4882/I9egOzw2/thumbs/9fPSuiXA.jpeg?v=1747071143", link: "https://www.erome.com/search?q=Brutais&o=new" },
+    { name: "Nojentos", image: "https://s204.erome.com/2783/xZfloe2g/thumbs/HHUl32ML.jpg?v=1719295143", link: "https://www.erome.com/search?q=Nojentos&o=new" },
+    { name: "Spanking", image: "https://s96.erome.com/6300/IaY0bS1E/thumbs/VjAMoZ3Q.jpg", link: "https://www.erome.com/search?q=Spanking&o=new" },
+    { name: "Novinhas +18", image: "https://s95.erome.com/6392/aeeHnm6U/thumbs/U9XuFdLt.jpg?v=1761758119", link: "https://www.erome.com/search?q=Novinhas+18&o=new" },
+    { name: "Amadores", image: "https://s45.erome.com/4317/6MYzS05r/thumbs/uHuY3aWK.jpg?v=1741044094", link: "https://www.erome.com/search?q=Amadores&o=new" },
+    { name: "Ex Vingativa", image: "https://s45.erome.com/5432/trdvOeTU/thumbs/nWNyKmW8.jpg", link: "https://www.erome.com/search?q=Ex+Vingativa&o=new" },
+    { name: "Traição", image: "https://s61.erome.com/3800/Qhh4HEjW/thumbs/DrtLlDgc.jpg?v=1739325945", link: "https://www.erome.com/search?q=Traição&o=new" },
+    { name: "Incesto Real", image: "https://s58.erome.com/3615/H7loaFhm/thumbs/CaaedfWJ.jpeg?v=1732512027", link: "https://www.erome.com/search?q=Incesto+Real&o=new" },
+    { name: "Recentes", image: "https://s78.erome.com/5904/QPgTdjbP/thumbs/XDgA9uTr.jpeg?v=1757116821", link: "https://www.erome.com/search?q=Recentes&o=new" },
+    { name: "Putinhas", image: "https://s106.erome.com/6143/X48SN5fA/thumbs/RDW2248E.jpeg?v=1759375270", link: "https://www.erome.com/search?q=Putinhas&o=new" },
+    { name: "Famosas", image: "https://s101.erome.com/6135/vWaUJAPw/thumbs/RfVurWGx.jpg?v=1759292201", link: "https://www.erome.com/search?q=Famosas&o=new" },
+    { name: "Incesto", image: "https://s58.erome.com/3615/H7loaFhm/thumbs/KHzP1RZY.jpeg?v=1732512028", link: "https://www.erome.com/search?q=Incesto&o=new" },
+    { name: "Escolares", image: "https://s85.erome.com/6368/gJcBdBY1/thumbs/2ZYio9c8.jpg?v=1761522506", link: "https://www.erome.com/search?q=Escolares&o=new" },
+    { name: "Universitárias", image: "https://s40.erome.com/6052/WVviols5/thumbs/nK2jKnsN.jpg?v=1758488371", link: "https://www.erome.com/search?q=Universitárias&o=new" },
+    { name: "Anal", image: "https://s201.erome.com/66/21VVOuo7/thumbs/6w0tD8OV.jpg?v=1758258187", link: "https://www.erome.com/search?q=Anal&o=new" },
+    { name: "Casadas", image: "https://s104.erome.com/6476/Ip65IMP9/thumbs/Fg2Yxz83.jpeg?v=1762598606", link: "https://www.erome.com/search?q=Casadas&o=new" },
+    { name: "Cornos", image: "https://s61.erome.com/6475/LQBWaxe0/thumbs/9AvccFkf.jpeg?v=1762594094", link: "https://www.erome.com/search?q=Cornos&o=new" },
+    { name: "Swing", image: "https://s48.erome.com/6461/U0DH9Shn/thumbs/iyZeECMZ.jpg?v=1762450230", link: "https://www.erome.com/search?q=Swing&o=new" },
+    { name: "Amador Caseiro", image: "https://s99.erome.com/2057/s0AJeLE3/thumbs/c7oPDVtD.jpeg?v=1704817199", link: "https://www.erome.com/search?q=Amador+Caseiro&o=new" },
+    { name: "Suruba", image: "https://s9.erome.com/6442/50AVpJYn/thumbs/7CVT4WbW.jpg?v=1762262521", link: "https://www.erome.com/search?q=Suruba&o=new" },
+    { name: "Famosinhas", image: "https://s93.erome.com/6462/FUqX7y9h/thumbs/w6B1kcFm.jpeg?v=1762463459", link: "https://www.erome.com/search?q=Famosinhas&o=new" },
+    { name: "Casais Reais", image: "https://s102.erome.com/5745/M0U1KwwL/thumbs/RYOpMqQp.jpg", link: "https://www.erome.com/search?q=Casais+Reais&o=new" },
+    { name: "Flagras", image: "https://s51.erome.com/6461/aQF0mzZc/thumbs/s6M3MqPZ.jpg?v=1762453511", link: "https://www.erome.com/search?q=Flagras&o=new" },
+    { name: "Sexo em Público", image: "https://s92.erome.com/6162/F3MfY631/thumbs/vhrdNgce.jpg?v=1759556707", link: "https://www.erome.com/search?q=Sexo+em+Público&o=new" },
+    { name: "Família Sacana", image: "https://s3.erome.com/5872/VOKD0mb8/thumbs/mCXcc44D.png?v=1761552352", link: "https://www.erome.com/search?q=Família+Sacana&o=new" },
+    { name: "D33P", image: "https://s98.erome.com/6423/p2XEWYjG/thumbs/iT8Ojl1A.jpg?v=1762080023", link: "https://www.erome.com/search?q=deep&o=new" },
+    { name: "Spy Cam", image: "https://s79.erome.com/6366/CH6i9HCi/thumbs/l6fxtt4t.jpeg?v=1761504713", link: "https://www.erome.com/search?q=Spy+Cam&o=new" },
+    { name: "Brasileiras", image: "https://s77.erome.com/6371/hyZhRwFe/thumbs/tM501DYO.jpg?v=1761549732", link: "https://www.erome.com/search?q=Brasileiras&o=new" },
+
+        ]
+    };
+    
+    //=====================================================================
+    // ⚙️ LÓGICA DA PÁGINA ⚙️
+    // Não é necessário editar abaixo desta linha.
+    //=====================================================================
+
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        /**
+         * Renderiza os cards Premium (Liberados)
+         */
+        function renderPremiumCards() {
+            const container = document.getElementById('premium-cards-container');
+            if (!container) return;
+            
+            let htmlContent = '';
+            CONFIG.premiumCards.forEach((model, index) => {
+                const link = CONFIG.premiumLinks[model.linkKey] || '#';
+                htmlContent += `
+                    <div class="zoom-in-fade relative rounded-lg overflow-hidden bg-[var(--card-bg-color)] shadow-2xl" style="animation-delay: ${index * 0.15 + 0.3}s;">
+                        <img src="${model.image}" alt="${model.name}" class="w-full h-48 object-cover opacity-30" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                            <i class="fas fa-unlock-alt text-4xl text-[var(--accent-color)] mb-3"></i>
+                            <p class="text-xl font-bold mb-4 text-[var(--highlight-color)]">${model.name}</p>
+                            <a href="${link}" target="_blank" class="action-button px-6 py-3 rounded-full font-semibold text-gray-900 bg-[var(--accent-color)] hover:bg-green-500 active:bg-green-600">
+                                <i class="fas fa-play mr-2"></i>Acessar Conteúdo
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        /**
+         * Renderiza os cards da galeria principal
+         */
+        function renderUnlockedCards() {
+            const container = document.getElementById('cards-container');
+            if (!container) return;
+
+            let htmlContent = '';
+            CONFIG.galleryCards.forEach((model, index) => {
+                const isNew = index < 2; // Marca os 2 primeiros como "novo"
+                const newBadge = isNew ? `<div class="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full uppercase -rotate-6">Novo</div>` : '';
+
+                htmlContent += `
+                    <a href="${model.link}" target="_blank" class="card-effect relative bg-[var(--card-bg-color)] rounded-lg overflow-hidden shadow-lg cursor-pointer block zoom-in-fade" style="animation-delay: ${index * 0.05 + 0.5}s;">
+                        <div class="aspect-w-2 aspect-h-3">
+                            <img src="${model.image}" alt="${model.name}" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <p class="absolute bottom-2 left-3 right-3 text-white text-base font-semibold truncate">${model.name}</p>
+                        ${newBadge}
+                    </a>
+                `;
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        // Define o ano atual no copyright do rodapé
+        const yearElement = document.getElementById('currentYear');
+        if(yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+        // Inicializa a renderização de todo o conteúdo dinâmico
+        renderPremiumCards();
+        renderUnlockedCards();
+    });
+    </script>
+</body>
+</html>
